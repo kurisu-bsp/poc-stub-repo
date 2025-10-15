@@ -1,0 +1,30 @@
+request:
+  method: GET
+  url: /deposit
+  queryParameters:
+    bankId: "1"
+response:
+  body: {
+    "content": {
+      "amount": 100.0,
+      "bankId": 1,
+      "id": 100
+    },
+    "contentType": "application/json; charset=UTF-8",
+    "encoded": false
+  }
+  status: 200
+  headers: {
+    "Content-Type": [
+      "application/json; charset=UTF-8"
+    ]
+  }
+  matchers:
+    - path: $.amount
+      type: by_type
+    - path: $.bankId
+      type: by_equality
+    - path: $.id
+      type: by_type
+    
+  
